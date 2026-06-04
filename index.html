@@ -1,0 +1,612 @@
+<!DOCTYPE html><html class="light" lang="es" style="scroll-behavior: smooth;"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Tierra de Esperanza - Conciencia y Movilización</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#a7c8ff",
+                        "tertiary": "#785400",
+                        "on-error-container": "#93000a",
+                        "on-background": "#201b14",
+                        "inverse-primary": "#72db9e",
+                        "surface-container-low": "#fef2e6",
+                        "on-primary-container": "#ebffee",
+                        "background": "#fff8f4",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "surface-container-highest": "#ece1d5",
+                        "tertiary-fixed": "#ffdeaa",
+                        "inverse-on-surface": "#fbefe3",
+                        "surface-dim": "#e4d8cd",
+                        "secondary-container": "#9fc2fe",
+                        "surface-tint": "#006d41",
+                        "primary": "#00683e",
+                        "surface-container-high": "#f2e6db",
+                        "tertiary-fixed-dim": "#ffba2c",
+                        "on-secondary-fixed": "#001b3c",
+                        "on-primary-fixed-variant": "#005230",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#362f28",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#ece1d5",
+                        "secondary": "#3a5f94",
+                        "surface-container": "#f8ece1",
+                        "on-tertiary-fixed": "#271900",
+                        "on-primary-fixed": "#002110",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#fff8f4",
+                        "secondary-fixed": "#d5e3ff",
+                        "outline": "#6e7a70",
+                        "on-secondary-container": "#294f83",
+                        "outline-variant": "#bdcabe",
+                        "primary-fixed": "#8ff8b9",
+                        "on-tertiary-container": "#fff9f6",
+                        "on-surface": "#201b14",
+                        "on-surface-variant": "#3e4941",
+                        "surface": "#fff8f4",
+                        "primary-fixed-dim": "#72db9e",
+                        "tertiary-container": "#986b00",
+                        "on-secondary-fixed-variant": "#1f477b",
+                        "primary-container": "#008450",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "container-max": "1200px",
+                        "base": "8px",
+                        "lg": "48px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Hanken Grotesk"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Ambient Hover Effect */
+        .card-hover:hover {
+            box-shadow: 0 12px 24px -10px rgba(58, 95, 148, 0.08);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+
+        /* Offset scroll target to account for sticky header (80px height) */
+        #mapa {
+            scroll-margin-top: 80px;
+        }
+        #situacion {
+            scroll-margin-top: 80px;
+        }
+        #ayuda {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant/10">
+<div class="max-w-container-max mx-auto px-gutter flex justify-between items-center h-20">
+<!-- Brand -->
+<a class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-xs" href="#">
+<span class="material-symbols-outlined" data-icon="eco" data-weight="fill">eco</span>
+                Tierra de Esperanza
+            </a>
+<!-- Navigation (Desktop) -->
+<nav class="hidden md:flex gap-md items-center">
+<a class="font-label-md text-label-md text-primary font-bold border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-200" href="#situacion">Situación Actual</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#mapa">Mapa de Vulnerabilidad</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#ayuda">Cómo Ayudar</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-sm">
+<a class="bg-tertiary-fixed-dim text-on-secondary-fixed font-label-md text-label-md px-md py-sm rounded hover:opacity-90 transition-opacity duration-200" href="https://abaco.org.co/" target="_blank" rel="noopener noreferrer">Donar</a>
+<!-- Mobile Menu Toggle (Decorative) -->
+<button class="md:hidden text-on-surface-variant p-xs">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative w-full overflow-hidden bg-surface-container-high py-xl">
+<div class="absolute inset-0 z-0">
+<img alt="Colombian agriculture" class="w-full h-full object-cover opacity-20" data-alt="A sweeping, cinematic wide shot of a lush, terraced agricultural landscape in the Colombian Andes during golden hour. The sunlight casts long, hopeful shadows across vibrant green crops, reflecting a sense of systematic growth and agricultural stability. The mood is dignified and professional, emphasizing the scale of sustainable farming efforts. The overall aesthetic is clean, modern, and aligned with a high-end editorial photo style, avoiding overly dramatic or distressed imagery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq-fa1ZM0Dbn3aieQUpBqxQKwCu2v53QfuHQVcueAw99afW2flWZhs4TR58OVn3xeJu8Tw0TSnN2ZeXPAgoj5gaeujO_mb_IZzKXSASsLQdESrlcv_5DtNOI4AnCGcpP4cj6kHFqtTW1KQE7KMT_V3lqhR2wmgAjLxwKAhCci7qJWFrQImtmuaI-VxweBx-U2ykU9NPlwS9lwEg6y6b7dlLbc4h59Nu1JUFuUPr4QwnnpeT0i-OcZmvtpQl0NnkLVPAofTWS0AGfM9">
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-gutter flex flex-col items-center text-center gap-lg">
+<div class="w-full max-w-3xl space-y-md">
+<div class="inline-flex items-center gap-xs px-sm py-xs bg-primary-container text-on-primary-container rounded-full font-label-sm text-label-sm mx-auto">
+<span class="material-symbols-outlined text-[16px]" data-icon="public">public</span>
+                        Iniciativa Nacional de Concientización
+                    </div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface">
+                        Crisis Alimentaria en Colombia:<br><span class="text-primary">El Momento de Actuar es Ahora</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                        Millones de colombianos enfrentan inseguridad alimentaria cada día. Conoce la realidad, explora los datos y únete a nuestra misión para construir un futuro sin hambre. La movilización ciudadana es el primer paso hacia el cambio.
+                    </p>
+<div class="flex flex-wrap justify-center gap-sm pt-sm">
+
+
+</div>
+</div>
+</div>
+</section>
+<!-- Situational Info (Bento Grid Style) -->
+<section class="py-xl bg-background max-w-container-max mx-auto px-gutter" id="situacion">
+<div class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-secondary">Situación Actual</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs max-w-3xl">La inseguridad alimentaria es una realidad apremiante en muchas regiones de Colombia. Necesitamos comprender la magnitud del problema para poder abordarlo de manera efectiva.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md auto-rows-min">
+<!-- Main Highlight -->
+<div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-md card-hover flex flex-col justify-between min-h-[300px] relative overflow-hidden">
+<div class="z-10 relative">
+<div class="flex items-center gap-xs text-error mb-sm">
+<span class="material-symbols-outlined" data-icon="warning" data-weight="fill">warning</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Llamado de Alerta</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">La Guajira, Sucre y Vichada</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">Estas regiones presentan los índices más altos de inseguridad alimentaria en el país, superando el 48% de prevalencia. Factores estructurales y falta de acceso a recursos básicos agravan esta crisis silenciosa.</p>
+</div>
+<!-- Abstract Data Vis Pattern -->
+<div class="absolute bottom-0 right-0 w-2/3 h-1/2 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #ba1a1a 1px, transparent 0); background-size: 16px 16px;"></div>
+</div>
+<!-- Secondary Stat 1 -->
+<div class="md:col-span-4 bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-md card-hover flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-error text-[40px] mb-sm" data-icon="monitoring">monitoring</span>
+<span class="font-display-lg-mobile text-display-lg-mobile text-error">52.4%</span>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Prevalencia de Inseguridad Alimentaria en La Guajira (Cifra más alta del país)</p>
+</div>
+</div>
+</section>
+<!-- Data Visualization (Map Section) -->
+<section class="py-xl bg-surface-container-low border-y border-outline-variant/20" id="mapa">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="flex flex-col md:flex-row justify-between items-end mb-md gap-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-secondary">Mapa de Vulnerabilidad Alimentaria</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Prevalencia de la Inseguridad Alimentaria por Departamento (%).</p>
+</div>
+
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-md bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden">
+<!-- Datawrapper Map Embed -->
+<div class="lg:col-span-2 min-h-[400px] relative">
+  <iframe
+    title="% DE HAMBRE EN COLOMBIA"
+    aria-label="Mapa"
+    id="datawrapper-chart-m720p"
+    src="https://datawrapper.dwcdn.net/m720p/4/"
+    scrolling="no"
+    frameborder="0"
+    style="width: 100%; min-width: 100% !important; border: none;"
+    height="500"
+    data-external="1"
+    class="block"
+  ></iframe>
+  <script type="text/javascript">
+    !function(){"use strict";window.addEventListener("message",(function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r=0;r<e.length;r++){if(e[r].contentWindow===a.source)e[r].style.height=a.data["datawrapper-height"][t]+"px"}}}))}();
+  </script>
+</div>
+<!-- Data Table Side Panel -->
+<div class="lg:col-span-1 p-md flex flex-col h-full bg-surface-container-lowest">
+<h4 class="font-headline-sm text-headline-sm text-secondary mb-sm border-b border-surface-variant pb-xs">Regiones Más Afectadas (%)</h4>
+<div class="overflow-y-auto flex-grow pr-xs space-y-xs">
+<!-- Table Row Item -->
+<div class="flex items-center justify-between p-sm hover:bg-surface-container transition-colors rounded cursor-pointer group">
+<div>
+<span class="block font-label-md text-label-md text-on-surface">La Guajira</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Situación Crítica</span>
+</div>
+<div class="text-right">
+<span class="block font-headline-sm text-headline-sm text-error">52.4%</span>
+</div>
+</div>
+<!-- Table Row Item -->
+<div class="flex items-center justify-between p-sm hover:bg-surface-container transition-colors rounded cursor-pointer group">
+<div>
+<span class="block font-label-md text-label-md text-on-surface">Sucre</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Situación Crítica</span>
+</div>
+<div class="text-right">
+<span class="block font-headline-sm text-headline-sm text-error">49.5%</span>
+</div>
+</div>
+<!-- Table Row Item -->
+<div class="flex items-center justify-between p-sm hover:bg-surface-container transition-colors rounded cursor-pointer group">
+<div>
+<span class="block font-label-md text-label-md text-on-surface">Vichada</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Situación Crítica</span>
+</div>
+<div class="text-right">
+<span class="block font-headline-sm text-headline-sm text-error">48.7%</span>
+</div>
+</div>
+<!-- Table Row Item -->
+<div class="flex items-center justify-between p-sm hover:bg-surface-container transition-colors rounded cursor-pointer group">
+<div>
+<span class="block font-label-md text-label-md text-on-surface">Córdoba</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Alto Riesgo</span>
+</div>
+<div class="text-right">
+<span class="block font-headline-sm text-headline-sm text-error">47.6%</span>
+</div>
+</div>
+<!-- Table Row Item -->
+<div class="flex items-center justify-between p-sm hover:bg-surface-container transition-colors rounded cursor-pointer group">
+<div>
+<span class="block font-label-md text-label-md text-on-surface">Vaupés</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Alto Riesgo</span>
+</div>
+<div class="text-right">
+<span class="block font-headline-sm text-headline-sm text-error">46.2%</span>
+</div>
+</div>
+<!-- Table Row Item -->
+<div class="flex items-center justify-between p-sm hover:bg-surface-container transition-colors rounded cursor-pointer group">
+<div>
+<span class="block font-label-md text-label-md text-on-surface">Magdalena</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Alto Riesgo</span>
+</div>
+<div class="text-right">
+<span class="block font-headline-sm text-headline-sm text-error">45.1%</span>
+</div>
+</div>
+<!-- Table Row Item -->
+<div class="flex items-center justify-between p-sm hover:bg-surface-container transition-colors rounded cursor-pointer group">
+<div>
+<span class="block font-label-md text-label-md text-on-surface">Chocó</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Alto Riesgo</span>
+</div>
+<div class="text-right">
+<span class="block font-headline-sm text-headline-sm text-error">44.8%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How to Help Section -->
+<section class="py-xl bg-background max-w-container-max mx-auto px-gutter" id="ayuda">
+<div class="text-center mb-lg">
+<h2 class="font-headline-md text-headline-md text-secondary">Cómo Puedes Ayudar</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs max-w-2xl mx-auto">La concientización es vital, pero la acción transforma vidas. Únete a nuestros esfuerzos para llevar esperanza y recursos a quienes más lo necesitan.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Help Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-md card-hover flex flex-col items-center text-center h-full">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-md">
+<span class="material-symbols-outlined text-[32px]" data-icon="volunteer_activism" data-weight="fill">volunteer_activism</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-secondary mb-xs">Dona a la Causa</h4>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-md">Tu contribución financiera nos permite preparar intervenciones logísticas y recursos de emergencia para las zonas más críticas.</p>
+<a class="bg-tertiary-fixed-dim text-on-secondary-fixed font-label-md text-label-md px-md py-sm rounded hover:opacity-90 transition-all w-full" href="https://abaco.org.co/" target="_blank" rel="noopener noreferrer">Hacer una Donación</a>
+</div>
+<!-- Help Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-md card-hover flex flex-col items-center text-center h-full">
+<div class="w-16 h-16 rounded-full bg-secondary/10 flex items-center justify-center text-secondary mb-md">
+<span class="material-symbols-outlined text-[32px]" data-icon="group" data-weight="fill">group</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-secondary mb-xs">Sé Voluntario</h4>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-md">Únete a nuestra red de voluntarios para organizar campañas de concientización locales y apoyar futuras distribuciones de alimentos.</p>
+<a class="border-2 border-secondary text-secondary font-label-md text-label-md px-md py-sm rounded hover:bg-secondary/5 transition-all w-full" href="#" onclick="document.getElementById('modal-voluntario').classList.remove('hidden'); return false;">Regístrate Aquí</a>
+</div>
+<!-- Help Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-md card-hover flex flex-col items-center text-center h-full">
+<div class="w-16 h-16 rounded-full bg-tertiary-fixed-dim/20 flex items-center justify-center text-tertiary mb-md">
+<span class="material-symbols-outlined text-[32px]" data-icon="campaign" data-weight="fill">campaign</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-secondary mb-xs">Difunde el Mensaje</h4>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-md">Comparte estos datos con tu comunidad. La visibilidad es crucial para atraer la atención gubernamental e internacional.</p>
+<button onclick="compartirPagina()" class="border-2 border-outline text-on-surface-variant font-label-md text-label-md px-md py-sm rounded hover:bg-surface-container transition-all w-full flex items-center justify-center gap-xs cursor-pointer">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span> Compartir
+                </button>
+</div>
+</div>
+</section>
+<!-- Call to Action -->
+<section class="py-xl bg-secondary text-on-secondary relative overflow-hidden">
+<div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #ffffff 10px, #ffffff 11px);"></div>
+<div class="max-w-container-max mx-auto px-gutter text-center relative z-10">
+<h2 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg mb-md max-w-3xl mx-auto">El momento de movilizarnos es ahora</h2>
+<p class="font-body-lg text-body-lg text-on-secondary/80 mb-lg max-w-2xl mx-auto">No podemos ignorar estas cifras. Tu voz y tu apoyo son el primer paso para crear un cambio estructural duradero en Colombia.</p>
+<div class="flex flex-col sm:flex-row justify-center items-center gap-md">
+<a class="w-full sm:w-auto bg-tertiary-fixed-dim text-on-secondary-fixed font-label-md text-label-md px-lg py-sm rounded hover:bg-tertiary-fixed transition-colors shadow-sm flex items-center justify-center gap-xs" href="#ayuda">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span> Actuar Ahora
+                    </a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-xl bg-surface-container-highest">
+<div class="max-w-container-max mx-auto px-gutter py-lg grid grid-cols-1 md:grid-cols-4 gap-md">
+<!-- Brand Column -->
+<div class="md:col-span-1">
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface mb-xs flex items-center gap-xs">
+<span class="material-symbols-outlined" data-icon="eco" data-weight="fill">eco</span>
+                    Tierra de Esperanza
+                </div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Concientizando para el cambio.</p>
+</div>
+<!-- Links Columns -->
+<div class="md:col-span-2 flex gap-lg">
+<nav class="flex flex-col gap-xs">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary hover:translate-x-1 transition-all duration-200" href="#">Impacto de los Datos</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary hover:translate-x-1 transition-all duration-200" href="#">Nuestra Misión</a>
+</nav>
+<nav class="flex flex-col gap-xs">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary hover:translate-x-1 transition-all duration-200" href="#">Incidencia Política</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary hover:translate-x-1 transition-all duration-200" href="#">Contáctanos</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary hover:translate-x-1 transition-all duration-200" href="#">Privacidad</a>
+</nav>
+</div>
+<!-- Copyright -->
+<div class="md:col-span-1 flex items-end justify-start md:justify-end">
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">
+                    © 2024 Tierra de Esperanza. Todos los derechos reservados.
+                </p>
+</div>
+</div>
+</footer>
+<!-- Modal Voluntario -->
+<div id="modal-voluntario" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-md" aria-modal="true" role="dialog">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-on-surface/40 backdrop-blur-sm" onclick="document.getElementById('modal-voluntario').classList.add('hidden')"></div>
+  <!-- Panel -->
+  <div class="relative z-10 bg-surface-container-lowest rounded-xl shadow-2xl w-full max-w-lg p-md flex flex-col gap-md animate-[fadeUp_0.25s_ease_both]">
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-xs">
+        <span class="material-symbols-outlined text-secondary text-[28px]" data-weight="fill">group</span>
+        <h3 class="font-headline-sm text-headline-sm text-secondary">Regístrate como Voluntario</h3>
+      </div>
+      <button onclick="document.getElementById('modal-voluntario').classList.add('hidden')" class="text-on-surface-variant hover:text-on-surface transition-colors p-xs rounded hover:bg-surface-container">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <p class="font-body-md text-body-md text-on-surface-variant -mt-xs">Completa este formulario y nos pondremos en contacto contigo para coordinar tu participación.</p>
+    <!-- Form -->
+    <div id="form-voluntario" class="flex flex-col gap-sm">
+      <!-- Nombre -->
+      <div class="flex flex-col gap-xs">
+        <label class="font-label-md text-label-md text-on-surface-variant" for="vol-nombre">Nombre completo <span class="text-error">*</span></label>
+        <input id="vol-nombre" type="text" placeholder="Ej. María García López" class="w-full border border-outline-variant rounded px-sm py-xs font-body-md text-body-md text-on-surface bg-surface-container-low focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors" />
+      </div>
+      <!-- Correo -->
+      <div class="flex flex-col gap-xs">
+        <label class="font-label-md text-label-md text-on-surface-variant" for="vol-correo">Correo electrónico <span class="text-error">*</span></label>
+        <input id="vol-correo" type="email" placeholder="Ej. maria@correo.com" class="w-full border border-outline-variant rounded px-sm py-xs font-body-md text-body-md text-on-surface bg-surface-container-low focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors" />
+      </div>
+      <!-- Ciudad -->
+      <div class="flex flex-col gap-xs">
+        <label class="font-label-md text-label-md text-on-surface-variant" for="vol-ciudad">Ciudad <span class="text-error">*</span></label>
+        <input id="vol-ciudad" type="text" placeholder="Ej. Bogotá" class="w-full border border-outline-variant rounded px-sm py-xs font-body-md text-body-md text-on-surface bg-surface-container-low focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors" />
+      </div>
+      <!-- Área de ayuda -->
+      <div class="flex flex-col gap-xs">
+        <label class="font-label-md text-label-md text-on-surface-variant" for="vol-area">¿En qué área deseas ayudar? <span class="text-error">*</span></label>
+        <div class="relative">
+          <select id="vol-area" class="w-full appearance-none border border-outline-variant rounded px-sm py-xs font-body-md text-body-md text-on-surface bg-surface-container-low focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors pr-10 cursor-pointer">
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option value="campana-alimentos">Campaña de alimentos</option>
+            <option value="difusion">Difusión</option>
+            <option value="eventos-comunitarios">Eventos comunitarios</option>
+            <option value="recoleccion-datos">Recolección de datos</option>
+          </select>
+          <span class="material-symbols-outlined absolute right-xs top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
+        </div>
+      </div>
+      <!-- Error message -->
+      <p id="vol-error" class="hidden font-label-sm text-label-sm text-error flex items-center gap-xs">
+        <span class="material-symbols-outlined text-[16px]">error</span>
+        Por favor completa todos los campos antes de enviar.
+      </p>
+      <!-- Buttons -->
+      <div class="flex gap-sm pt-xs">
+        <button onclick="document.getElementById('modal-voluntario').classList.add('hidden')" class="flex-1 border-2 border-outline text-on-surface-variant font-label-md text-label-md px-md py-sm rounded hover:bg-surface-container transition-all">
+          Cancelar
+        </button>
+        <button onclick="enviarVoluntario()" class="flex-1 bg-secondary text-on-secondary font-label-md text-label-md px-md py-sm rounded hover:opacity-90 transition-all">
+          Enviar registro
+        </button>
+      </div>
+    </div>
+    <!-- Success state (hidden by default) -->
+    <div id="form-exito" class="hidden flex flex-col items-center text-center gap-sm py-md">
+      <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+        <span class="material-symbols-outlined text-[36px]" data-weight="fill">check_circle</span>
+      </div>
+      <h4 class="font-headline-sm text-headline-sm text-secondary">¡Registro recibido!</h4>
+      <p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Gracias por querer unirte. Nos pondremos en contacto contigo pronto al correo indicado.</p>
+      <button onclick="cerrarModalExito()" class="bg-secondary text-on-secondary font-label-md text-label-md px-lg py-sm rounded hover:opacity-90 transition-all mt-xs">
+        Cerrar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast de Compartir -->
+<div id="toast-compartir" class="hidden fixed bottom-md right-md z-[200] bg-on-surface text-inverse-on-surface font-label-md text-label-md px-md py-sm rounded-xl shadow-lg flex items-center gap-xs transition-all">
+  <span class="material-symbols-outlined text-[18px] text-primary-fixed-dim">check_circle</span>
+  <span id="toast-texto">¡Enlace copiado al portapapeles!</span>
+</div>
+
+<!-- Share modal for environments without clipboard API -->
+<div id="modal-compartir" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-md">
+  <div class="absolute inset-0 bg-on-surface/40 backdrop-blur-sm" onclick="document.getElementById('modal-compartir').classList.add('hidden')"></div>
+  <div class="relative z-10 bg-surface-container-lowest rounded-xl shadow-2xl w-full max-w-md p-md flex flex-col gap-md">
+    <div class="flex items-center justify-between">
+      <h3 class="font-headline-sm text-headline-sm text-secondary flex items-center gap-xs">
+        <span class="material-symbols-outlined">share</span> Comparte esta página
+      </h3>
+      <button onclick="document.getElementById('modal-compartir').classList.add('hidden')" class="text-on-surface-variant hover:text-on-surface p-xs rounded hover:bg-surface-container">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <p class="font-body-md text-body-md text-on-surface-variant">Copia el enlace y compártelo en tus redes:</p>
+    <div class="flex items-center gap-xs bg-surface-container rounded p-sm border border-outline-variant">
+      <input id="share-url-input" type="text" readonly class="flex-1 bg-transparent font-label-sm text-label-sm text-on-surface focus:outline-none" />
+      <button onclick="copiarDesdeModal()" class="bg-secondary text-on-secondary font-label-sm text-label-sm px-sm py-xs rounded hover:opacity-90 transition-all shrink-0">
+        Copiar
+      </button>
+    </div>
+    <!-- Share links -->
+    <div class="flex gap-sm justify-center pt-xs">
+      <a id="share-wa" href="#" target="_blank" rel="noopener" class="flex items-center gap-xs bg-[#25D366] text-white font-label-sm text-label-sm px-sm py-xs rounded hover:opacity-90 transition-all">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a id="share-tw" href="#" target="_blank" rel="noopener" class="flex items-center gap-xs bg-[#1DA1F2] text-white font-label-sm text-label-sm px-sm py-xs rounded hover:opacity-90 transition-all">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        Twitter / X
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<script>
+  // ── VOLUNTARIO ──────────────────────────────────────────
+  function enviarVoluntario() {
+    const nombre = document.getElementById('vol-nombre').value.trim();
+    const correo = document.getElementById('vol-correo').value.trim();
+    const ciudad = document.getElementById('vol-ciudad').value.trim();
+    const area   = document.getElementById('vol-area').value;
+    const errorEl = document.getElementById('vol-error');
+
+    if (!nombre || !correo || !ciudad || !area) {
+      errorEl.classList.remove('hidden');
+      return;
+    }
+    errorEl.classList.add('hidden');
+    document.getElementById('form-voluntario').classList.add('hidden');
+    document.getElementById('form-exito').classList.remove('hidden');
+  }
+
+  function cerrarModalExito() {
+    document.getElementById('modal-voluntario').classList.add('hidden');
+    // Reset form for next time
+    setTimeout(() => {
+      document.getElementById('form-voluntario').classList.remove('hidden');
+      document.getElementById('form-exito').classList.add('hidden');
+      document.getElementById('vol-nombre').value = '';
+      document.getElementById('vol-correo').value = '';
+      document.getElementById('vol-ciudad').value = '';
+      document.getElementById('vol-area').value = '';
+    }, 400);
+  }
+
+  // Close modal on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.getElementById('modal-voluntario').classList.add('hidden');
+      document.getElementById('modal-compartir').classList.add('hidden');
+    }
+  });
+
+  // ── COMPARTIR ───────────────────────────────────────────
+  function mostrarToast(msg) {
+    const toast = document.getElementById('toast-compartir');
+    document.getElementById('toast-texto').textContent = msg;
+    toast.classList.remove('hidden');
+    setTimeout(() => toast.classList.add('hidden'), 3000);
+  }
+
+  function compartirPagina() {
+    const url = window.location.href;
+    const texto = '🌱 Crisis alimentaria en Colombia: conoce la realidad y actúa. ' + url;
+
+    if (navigator.share) {
+      navigator.share({ title: 'Tierra de Esperanza', text: texto, url: url })
+        .catch(() => {});
+      return;
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url)
+        .then(() => mostrarToast('¡Enlace copiado al portapapeles!'))
+        .catch(() => abrirModalCompartir(url));
+    } else {
+      abrirModalCompartir(url);
+    }
+  }
+
+  function abrirModalCompartir(url) {
+    document.getElementById('share-url-input').value = url;
+    const encodedUrl  = encodeURIComponent(url);
+    const encodedText = encodeURIComponent('🌱 Crisis alimentaria en Colombia: conoce la realidad y actúa.');
+    document.getElementById('share-wa').href = `https://wa.me/?text=${encodedText}%20${encodedUrl}`;
+    document.getElementById('share-tw').href = `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`;
+    document.getElementById('modal-compartir').classList.remove('hidden');
+  }
+
+  function copiarDesdeModal() {
+    const input = document.getElementById('share-url-input');
+    input.select();
+    document.execCommand('copy');
+    mostrarToast('¡Enlace copiado al portapapeles!');
+    document.getElementById('modal-compartir').classList.add('hidden');
+  }
+</script>
+
+</body></html>
